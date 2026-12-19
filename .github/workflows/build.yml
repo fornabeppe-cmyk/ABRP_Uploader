@@ -15,6 +15,10 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Create dummy keystore
+        run: |
+          mkdir -p "app/C:/Users/leon"
+          keytool -genkey -v -keystore "app/C:/Users/leon/b4a.keystore" -alias b4a -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=MG4, OU=Dev, O=MG4, L=Rome, S=IT, C=IT"
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       - name: Build Debug APK
