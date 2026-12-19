@@ -10,15 +10,7 @@ android {
         }
     }
 
-    signingConfigs {
-        platform {
-            storeFile     file("C:/Users/leon/b4a.keystore")
-            storePassword "android"
-            keyAlias      "platform"
-            keyPassword   "android"
-        }
-    }
-
+  
     defaultConfig {
         applicationId "com.leonkernan.abrp_uploader"
         minSdk 27
@@ -31,7 +23,7 @@ android {
 
     buildTypes {
         debug {
-            signingConfig signingConfigs.platform
+           
         }
         release {
             minifyEnabled false
